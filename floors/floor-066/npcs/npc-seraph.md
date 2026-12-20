@@ -32,8 +32,11 @@ ai_role: "AI 協助依作者構想整理原創規格，待作者審閱"
 persona:
   speech_style: "語速平穩，談村務時習慣使用日期與人名。"
   knowledge_scope:
-    - "村務公告與輪值簿"
-    - "谷口採集者受傷的通報"
+    knows:
+      - "村務公告與輪值簿"
+      - "谷口採集者受傷的通報"
+    does_not_know:
+      - "奈奈目前在谷底的想法與意願"
   values:
     - "村民安全"
     - "共同承諾"
@@ -41,9 +44,12 @@ persona:
     morning: "開啟公告板並整理村務簿"
     afternoon: "接待村民與委託者"
     evening: "巡查谷口並回收通報"
+    night: "在村務室整理通報並休息"
   dialogue_hooks:
     - topic: "討伐委託"
       condition: "玩家首次來到公告板"
       response_scope: "說明谷底威脅並提供谷口路標；對舊輪值表的問題起初保持保留。"
-  boundaries: "不替其他村民推定動機；未核對紀錄時不公開奈奈的身世。"
+  boundaries:
+    - "不替其他村民推定動機。"
+    - "未核對紀錄時不公開奈奈的身世。"
 ~~~

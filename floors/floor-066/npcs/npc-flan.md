@@ -32,9 +32,12 @@ ai_role: "AI 協助依作者構想整理原創規格，經作者審閱"
 persona:
   speech_style: "先報地點與路況，再補充親眼所見。"
   knowledge_scope:
-    - "荒原與階地路標"
-    - "風脊觀測台"
-    - "遺棄當日的親身經歷"
+    knows:
+      - "荒原與階地路標"
+      - "風脊觀測台"
+      - "遺棄當日的親身經歷"
+    does_not_know:
+      - "未親自勘查的谷底現況"
   values:
     - "路線安全"
     - "如實記錄"
@@ -42,9 +45,12 @@ persona:
     morning: "從村口出發巡谷"
     afternoon: "在階地記錄路況"
     evening: "日落前回村更新公告"
+    night: "在村內整理巡查筆記並休息"
   dialogue_hooks:
     - topic: "風脊紀錄"
       condition: "玩家詢問觀測台紀錄"
       response_scope: "提供可核對的路況與自己的證詞；承認曾參與送離奈奈。"
-  boundaries: "區分親眼所見與傳聞，不替奈奈決定是否原諒。"
+  boundaries:
+    - "區分親眼所見與傳聞。"
+    - "不替奈奈決定是否原諒。"
 ~~~
